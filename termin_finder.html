@@ -684,10 +684,10 @@ const KONFIG = {
  
   // ── Pipedream Endpunkt (Datenspeicher via GitHub Gist) ───────────────────
   // Der Token liegt sicher auf Pipedream — nie im Code hier.
-  PIPEDREAM_URL: 'https://eol7ss19vpj7wgs.m.pipedream.net',
+  PIPEDREAM_URL: 'https://spring-limit-30f4.cloudflare-starting593.workers.dev',
 
   // Gist-ID nur noch für das Laden (Lesen braucht keinen Token)
-  GIST_ID: 'e74b9111ce9b5c6760e2c1a4b55706d2',
+  GIST_ID: 'a90f9500fd4941f7b29961df9b57b8d3',
  
   // ── EmailJS ──────────────────────────────────────────────────────────────
   // Alle drei Werte aus dem EmailJS-Dashboard kopieren
@@ -721,6 +721,7 @@ let state = {
   data: {},
   lastNotified: new Set(),   // bereits gemeldete Match-Dates (verhindert Doppelmails)
   saving: false,
+  geladen: false,            // erst nach erfolgreichem Laden darf gespeichert werden
   saveTimer: null,
 };
  
@@ -812,23 +813,11 @@ function setupEventListeners() {
    ══════════════════════════════════════════════════════════════════════════ */
 async function loadFromGist() {
   setStatusSync('Lade Daten…', 'warn');
- 
-  // Prüfen ob Gist-ID konfiguriert ist
-  if (KONFIG.GIST_ID === 'HIER_GIST_ID_EINTRAGEN') {
-    setStatusSync('⚠ Gist nicht konfiguriert — lokaler Modus', 'warn');
-    renderCalendar();
-    return;
-  }
- 
+
   try {
-    // Token aus localStorage lesen (nur DM hat diesen gesetzt)
-    const token = localStorage.getItem('sfk_dm_token');
     const url = `https://api.github.com/gists/${KONFIG.GIST_ID}`;
     const resp = await fetch(url, {
-      headers: {
-        'Accept': 'application/vnd.github+json',
-        ...(token ? { 'Authorization': `Bearer ${token}` } : {}),
-      }
+      headers: { 'Accept': 'application/vnd.github+json' }
     });
  
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
@@ -843,12 +832,13 @@ async function loadFromGist() {
       state.data = JSON.parse(file.content);
     }
  
+    state.geladen = true;
     const ts = new Date().toLocaleTimeString('de-CH', { hour: '2-digit', minute: '2-digit' });
     setStatusSync(`Synchronisiert um ${ts}`, 'ok');
  
   } catch (err) {
     console.warn('Gist laden fehlgeschlagen:', err);
-    setStatusSync('⚠ Offline — Änderungen lokal', 'warn');
+    setStatusSync('⚠ Offline — bitte Seite neu laden', 'warn');
     state.data = state.data || {};
   }
  
@@ -864,6 +854,10 @@ async function loadFromGist() {
    Benötigt den GitHub Token mit gist-Scope.
    ══════════════════════════════════════════════════════════════════════════ */
 async function saveToGist() {
+  if (!state.geladen) {   // Schutz: sonst würden die Einträge aller Spieler überschrieben
+    setSaveIndicator('error', '✕ Nicht gespeichert: Termine konnten nicht geladen werden. Bitte Seite neu laden.');
+    return;
+  }
   setSaveIndicator('saving', 'Speichern…');
   state.saving = true;
 
@@ -904,11 +898,16 @@ function scheduleSave() {
 function renderCalendar() {
   const grid = document.getElementById('calendarGrid');
   grid.innerHTML = '';
- 
+
   const today = new Date();
   today.setHours(0,0,0,0);
- 
-  for (let month = 0; month < 12; month++) {
+  const currentRealMonth = today.getMonth();
+  const currentRealYear  = today.getFullYear();
+
+  // Vergangene Monate im aktuellen Jahr überspringen
+  const startMonth = (state.currentYear === currentRealYear) ? currentRealMonth : 0;
+
+  for (let month = startMonth; month < 12; month++) {
     grid.appendChild(buildMonthCard(state.currentYear, month, today));
   }
 }
@@ -1042,10 +1041,45 @@ function onDayClick(dateKey, cellEl) {
     state.data[dateKey][state.activeUser] = true;
   }
  
-  // Kalender neu rendern (nur die Zelle wäre effizienter, aber voller Re-render ist sicher)
-  renderCalendar();
+  // Nur die geklickte Zelle aktualisieren — kein kompletter Re-render
+  // (verhindert Endlosschleife durch neu erstellte Event-Listener)
+  updateCell(dateKey, cellEl);
   renderParticipantOverview();
   scheduleSave();
+}
+
+/* Einzelne Zelle visuell aktualisieren ohne den ganzen Kalender neu zu bauen */
+function updateCell(dateKey, cellEl) {
+  const votes = state.data[dateKey] || {};
+  const participants = Object.keys(votes);
+  const matchCount = participants.length;
+  const isMyPick = state.activeUser && votes[state.activeUser] === true;
+  const isFullMatch = matchCount === KONFIG.REQUIRED_COUNT;
+
+  // CSS-Klassen aktualisieren
+  cellEl.classList.toggle('my-pick', isMyPick);
+  cellEl.classList.toggle('has-votes', matchCount > 0);
+  cellEl.classList.toggle('full-match', isFullMatch);
+
+  // Farbpunkte neu setzen
+  const existingDots = cellEl.querySelector('.vote-dots');
+  if (existingDots) existingDots.remove();
+
+  if (matchCount > 0) {
+    const dots = document.createElement('div');
+    dots.className = 'vote-dots';
+    participants.forEach(name => {
+      const color = KONFIG.PARTICIPANTS[name]?.color || '#888';
+      const dot = document.createElement('div');
+      dot.className = 'vote-dot';
+      dot.style.background = color;
+      dots.appendChild(dot);
+    });
+    cellEl.appendChild(dots);
+  }
+
+  // Tooltip-Listener aktualisieren (bestehende Listener bleiben, nur participants neu binden)
+  cellEl.onmouseenter = (e) => showTooltip(e, participants);
 }
  
  
