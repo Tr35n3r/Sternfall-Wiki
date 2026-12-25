@@ -1,0 +1,351 @@
+<div class="section-inner">
+  <div class="sec-heading">
+    <div class="orn">&#10022; &#10023; &#10022;</div>
+    <h2>Fundst&uuml;cke</h2>
+    <p>Was die Gruppe gefunden, erhalten und mitgenommen hat</p>
+  </div>
+
+  <!--
+  ╔══════════════════════════════════════════════════════════════════╗
+  ║  ANLEITUNG: NEUES FUNDSTÜCK EINFÜGEN                             ║
+  ║                                                                  ║
+  ║  Kopiere einen Block zwischen "ITEM" und "/ITEM" Kommentaren.    ║
+  ║  Passe danach die data-* Attribute an:                           ║
+  ║                                                                  ║
+  ║  data-besitzer = "davian" | "drazhar" | "menrom" |               ║
+  ║                  "nyktarion" | "skall" | "gruppe" |              ║
+  ║                  "unbestimmt"                                    ║
+  ║                                                                  ║
+  ║  data-zustand  = "untersucht" | "unbekannt" |                    ║
+  ║                  "beschädigt" | "zerstört" | "verbraucht" |      ║
+  ║					 "intakt"                                        ║
+  ║                                                                  ║
+  ║  data-herkunft = "quest" | "haendler" | "beute" |                ║
+  ║                  "fund" | "herstellung" | "geschenk" |           ║
+  ║					 "story"                                         ║
+  ║                                                                  ║
+  ║  data-quelle   = "dungeon" | "hoehle" | "ruine" |                ║
+  ║                  "wald" | "stadt" | "schatztruhe" |              ║
+  ║                  "versteck" | "monster" |                        ║
+  ║                  "boss" | "npc" | "fraktion" | "haendler" |      ║
+  ║                  "zufall"                                        ║
+  ║                                                                  ║
+  ║  data-kategorie = "magisch" | "hinweis" | "dokument" |           ║
+  ║                   "schluessel" | "sonstiges"                     ║
+  ║                                                                  ║
+  ║  data-reich     = "atherion" | "arkanis" |                       ║
+  ║                   "auregant" | "salzklinge"                      ║
+  ║                                                                  ║
+  ║  Passe auch die ftag-Spans an (steuern nur die Farb-Labels):     ║
+  ║                                                                  ║
+  ║  ftag-besitzer → Besitzername                                    ║
+  ║  ftag-untersucht / ftag-unbekannt / ftag-beschaedigt /           ║
+  ║  ftag-zerstoert / ftag-verbraucht                                ║
+  ║                                                                  ║
+  ║  ftag-herkunft → Herkunft (Quest, Händler, Beute usw.)           ║
+  ║  ftag-quelle → Fundort / Quelle                                  ║
+  ║  ftag-magisch / ftag-hinweis / ftag-dokument /                   ║
+  ║  ftag-schluessel / ftag-sonstiges                                ║
+  ╚══════════════════════════════════════════════════════════════════╝
+  -->
+
+  <div style="max-width:820px;margin:0 auto;">
+
+    <!-- ═══ FILTER-LEISTE ═══ -->
+    <div class="fund-filters">
+
+		<div class="fund-filter-group">
+		  <div class="fund-filter-label">Besitzer</div>
+		  <div class="fund-filter-row">
+			<button class="filt active" data-filter="besitzer" data-value="all">Alle</button>
+			<button class="filt" data-filter="besitzer" data-value="davian">Davian</button>
+			<button class="filt" data-filter="besitzer" data-value="drazhar">Drazhar</button>
+			<button class="filt" data-filter="besitzer" data-value="menrom">Menrom</button>
+			<button class="filt" data-filter="besitzer" data-value="nyktarion">Nyktarion</button>
+			<button class="filt" data-filter="besitzer" data-value="skall">Skall</button>
+			<button class="filt" data-filter="besitzer" data-value="gruppe">Gruppe</button>
+			<button class="filt" data-filter="besitzer" data-value="unbestimmt">Unbestimmt</button>
+		  </div>
+		</div>
+
+		<div class="fund-filter-group">
+		  <div class="fund-filter-label">Zustand</div>
+		  <div class="fund-filter-row">
+			<button class="filt active" data-filter="zustand" data-value="all">Alle</button>
+			<button class="filt" data-filter="zustand" data-value="untersucht">Untersucht</button>
+			<button class="filt" data-filter="zustand" data-value="unbekannt">Unbekannt</button>
+			<button class="filt" data-filter="zustand" data-value="beschädigt">Beschädigt</button>
+			<button class="filt" data-filter="zustand" data-value="zerstört">Zerstört</button>
+			<button class="filt" data-filter="zustand" data-value="intakt">Intakt</button>
+			<button class="filt" data-filter="zustand" data-value="verbraucht">Verbraucht</button>
+		  </div>
+		</div>
+
+		<div class="fund-filter-group">
+		  <div class="fund-filter-label">Herkunft</div>
+		  <div class="fund-filter-row">
+			<button class="filt active" data-filter="herkunft" data-value="all">Alle</button>
+			<button class="filt" data-filter="herkunft" data-value="quest">Quest</button>
+			<button class="filt" data-filter="herkunft" data-value="haendler">Händler</button>
+			<button class="filt" data-filter="herkunft" data-value="beute">Beute</button>
+			<button class="filt" data-filter="herkunft" data-value="fund">Fund</button>
+			<button class="filt" data-filter="herkunft" data-value="herstellung">Herstellung</button>
+			<button class="filt" data-filter="herkunft" data-value="geschenk">Geschenk</button>
+			<button class="filt" data-filter="herkunft" data-value="story">Story</button>
+		  </div>
+		</div>
+
+		<div class="fund-filter-group">
+		  <div class="fund-filter-label">Fundort / Quelle</div>
+		  <div class="fund-filter-row">
+			<button class="filt active" data-filter="quelle" data-value="all">Alle</button>
+			<button class="filt" data-filter="quelle" data-value="dungeon">Dungeon</button>
+			<button class="filt" data-filter="quelle" data-value="hoehle">Höhle</button>
+			<button class="filt" data-filter="quelle" data-value="ruine">Ruine</button>
+			<button class="filt" data-filter="quelle" data-value="wald">Wald</button>
+			<button class="filt" data-filter="quelle" data-value="stadt">Stadt</button>
+			<button class="filt" data-filter="quelle" data-value="schatztruhe">Schatztruhe</button>
+			<button class="filt" data-filter="quelle" data-value="versteck">Versteck</button>
+			<button class="filt" data-filter="quelle" data-value="monster">Monster</button>
+			<button class="filt" data-filter="quelle" data-value="boss">Boss</button>
+			<button class="filt" data-filter="quelle" data-value="npc">NPC</button>
+			<button class="filt" data-filter="quelle" data-value="fraktion">Fraktion</button>
+			<button class="filt" data-filter="quelle" data-value="zufall">Zufall</button>
+		  </div>
+		</div>
+
+		<div class="fund-filter-group">
+		  <div class="fund-filter-label">Kategorie</div>
+		  <div class="fund-filter-row">
+			<button class="filt active" data-filter="kategorie" data-value="all">Alle</button>
+			<button class="filt" data-filter="kategorie" data-value="magisch">Magisch</button>
+			<button class="filt" data-filter="kategorie" data-value="hinweis">Hinweis</button>
+			<button class="filt" data-filter="kategorie" data-value="dokument">Dokument</button>
+			<button class="filt" data-filter="kategorie" data-value="schluessel">Schlüssel</button>
+			<button class="filt" data-filter="kategorie" data-value="sonstiges">Sonstiges</button>
+			<button class="filt" data-filter="kategorie" data-value="waffe">Waffe</button>
+
+		  </div>
+		</div>
+
+		<div class="fund-filter-group">
+		  <div class="fund-filter-label">Reich</div>
+		  <div class="fund-filter-row">
+			<button class="filt active" data-filter="reich" data-value="all">Alle</button>
+			<button class="filt" data-filter="reich" data-value="atherion">Atherion</button>
+			<button class="filt" data-filter="reich" data-value="arkanis">Arkanis</button>
+			<button class="filt" data-filter="reich" data-value="auregant">Auregant</button>
+			<button class="filt" data-filter="reich" data-value="salzklinge">Salzklinge</button>
+		  </div>
+		</div>
+
+      <div style="display:flex;align-items:center;gap:1rem;margin-top:.5rem;">
+        <button class="fund-reset" onclick="fundReset()">&#8635; Filter zur&uuml;cksetzen</button>
+        <div class="fund-count">Zeige <span id="fundCount">0</span> Fundst&uuml;cke</div>
+      </div>
+    </div>
+
+    <!-- ═══ ITEM LISTE ═══ -->
+    <div class="fund-list" id="fundList">
+      <!-- Erzeugt von DM Command Center/tools/wiki_export.py. Nicht von Hand bearbeiten. -->
+      <div class="fund-item searchable" data-search="versiegelter brief an niamh mondschatten adressiert an eine frau in arkanis. geöffnet und laut vorgelesen von menrom. inhalt: jemand schreibt vor 30 jahren über etwas, das im wald flüstert, über zwillinge und einen «hunger, der wartet»." data-besitzer="menrom" data-zustand="untersucht" data-herkunft="" data-quelle="" data-kategorie="dokument" data-reich="atherion">
+        <div class="fund-icon">&#10022;</div>
+        <div class="fund-info">
+          <div class="fund-name">Versiegelter Brief an Niamh Mondschatten</div>
+          <div class="fund-tags"><span class="ftag ftag-besitzer">Menrom</span><span class="ftag ftag-zustand">Untersucht</span></div>
+          <div class="fund-desc">Adressiert an eine Frau in Arkanis. Geöffnet und laut vorgelesen von Menrom. Inhalt: Jemand schreibt vor 30 Jahren über etwas, das im Wald flüstert, über Zwillinge und einen «Hunger, der wartet».</div>
+        </div>
+      </div>
+      <div class="fund-item searchable" data-search="verblichene robe mit sternensiegel alte robe mit angesengtem sternensiegel. drazhar hat sie eingepackt." data-besitzer="drazhar" data-zustand="unbekannt" data-herkunft="" data-quelle="" data-kategorie="sonstiges" data-reich="atherion">
+        <div class="fund-icon">&#10022;</div>
+        <div class="fund-info">
+          <div class="fund-name">Verblichene Robe mit Sternensiegel</div>
+          <div class="fund-tags"><span class="ftag ftag-besitzer">Drazhar</span><span class="ftag ftag-zustand">Unbekannt</span></div>
+          <div class="fund-desc">Alte Robe mit angesengtem Sternensiegel. Drazhar hat sie eingepackt.</div>
+        </div>
+      </div>
+      <div class="fund-item searchable" data-search="eigentumsurkunde — flussmühle offizielle urkunde für die flussmühle am grossen strom. gehörte der familie durst. rechtlich vermutlich noch gültig." data-besitzer="skall" data-zustand="untersucht" data-herkunft="" data-quelle="" data-kategorie="dokument" data-reich="atherion">
+        <div class="fund-icon">&#10022;</div>
+        <div class="fund-info">
+          <div class="fund-name">Eigentumsurkunde — Flussmühle</div>
+          <div class="fund-tags"><span class="ftag ftag-besitzer">Skall</span><span class="ftag ftag-zustand">Untersucht</span></div>
+          <div class="fund-desc">Offizielle Urkunde für die Flussmühle am Grossen Strom. Gehörte der Familie Durst. Rechtlich vermutlich noch gültig.</div>
+        </div>
+      </div>
+      <div class="fund-item searchable" data-search="zertifikate der reinheit offizielle inquisitionsdokumente. 10 gm pro stück, gekauft bei adar voss. jeder charakter hat eines." data-besitzer="davian,drazhar,menrom,nyktarion,skall" data-zustand="untersucht" data-herkunft="" data-quelle="" data-kategorie="dokument" data-reich="atherion">
+        <div class="fund-icon">&#10022;</div>
+        <div class="fund-info">
+          <div class="fund-name">Zertifikate der Reinheit</div>
+          <div class="fund-tags"><span class="ftag ftag-besitzer">Davian, Drazhar, Menrom, Nyktarion, Skall</span><span class="ftag ftag-zustand">Untersucht</span></div>
+          <div class="fund-desc">Offizielle Inquisitionsdokumente. 10 GM pro Stück, gekauft bei Adar Voss. Jeder Charakter hat eines.</div>
+        </div>
+      </div>
+      <div class="fund-item searchable" data-search="galens zerbrochenes zauberbuch verbranntes lederbuch mit blutigen fingerabdrücken, nur noch 12 seiten lesbar." data-besitzer="davian" data-zustand="beschädigt" data-herkunft="" data-quelle="" data-kategorie="dokument" data-reich="atherion">
+        <div class="fund-icon">&#10022;</div>
+        <div class="fund-info">
+          <div class="fund-name">Galens Zerbrochenes Zauberbuch</div>
+          <div class="fund-tags"><span class="ftag ftag-besitzer">Davian</span><span class="ftag ftag-zustand">Beschädigt</span></div>
+          <div class="fund-desc">Verbranntes Lederbuch mit blutigen Fingerabdrücken, nur noch 12 Seiten lesbar.</div>
+        </div>
+      </div>
+      <div class="fund-item searchable" data-search="kristallscherbe von der statue des namenlosen flüsterns im schrein im gewölbe. nyktarion versuchte, sie zu zertreten, und scheiterte. davian nahm sie an sich." data-besitzer="davian" data-zustand="unbekannt" data-herkunft="" data-quelle="" data-kategorie="sonstiges" data-reich="atherion">
+        <div class="fund-icon">&#10022;</div>
+        <div class="fund-info">
+          <div class="fund-name">Kristallscherbe</div>
+          <div class="fund-tags"><span class="ftag ftag-besitzer">Davian</span><span class="ftag ftag-zustand">Unbekannt</span></div>
+          <div class="fund-desc">Von der Statue des Namenlosen Flüsterns im Schrein im Gewölbe. Nyktarion versuchte, sie zu zertreten, und scheiterte. Davian nahm sie an sich.</div>
+        </div>
+      </div>
+      <div class="fund-item searchable" data-search="gehängte kette rostige eisenkette mit strangulationsspuren, kalt selbst im feuer. von tomas schwarzdorn im pakt überlassen (valerian töten). erlaubt einmal am tag mit toten sprechen auf erhängte. fluch: nachteil auf rettungswürfe gegen den tod." data-besitzer="davian" data-zustand="untersucht" data-herkunft="" data-quelle="" data-kategorie="magisch" data-reich="atherion">
+        <div class="fund-icon">&#10022;</div>
+        <div class="fund-info">
+          <div class="fund-name">Gehängte Kette</div>
+          <div class="fund-tags"><span class="ftag ftag-besitzer">Davian</span><span class="ftag ftag-zustand">Untersucht</span></div>
+          <div class="fund-desc">Rostige Eisenkette mit Strangulationsspuren, kalt selbst im Feuer. Von Tomas Schwarzdorn im Pakt überlassen (Valerian töten). Erlaubt einmal am Tag Mit Toten sprechen auf Erhängte. Fluch: Nachteil auf Rettungswürfe gegen den Tod.</div>
+        </div>
+      </div>
+      <div class="fund-item searchable" data-search="brief von sir galen handgeschriebener brief an eine tote tochter, gefunden im zauberbuch. davian hat ihn der gruppe vorgelesen." data-besitzer="davian" data-zustand="untersucht" data-herkunft="" data-quelle="" data-kategorie="dokument" data-reich="atherion">
+        <div class="fund-icon">&#10022;</div>
+        <div class="fund-info">
+          <div class="fund-name">Brief von Sir Galen</div>
+          <div class="fund-tags"><span class="ftag ftag-besitzer">Davian</span><span class="ftag ftag-zustand">Untersucht</span></div>
+          <div class="fund-desc">Handgeschriebener Brief an eine tote Tochter, gefunden im Zauberbuch. Davian hat ihn der Gruppe vorgelesen.</div>
+        </div>
+      </div>
+      <div class="fund-item searchable" data-search="drei sternscherben drei kleine, violett schimmernde kristallstücke aus dem haus der dursts. sie fühlen sich warm an." data-besitzer="davian" data-zustand="unbekannt" data-herkunft="" data-quelle="" data-kategorie="sonstiges" data-reich="atherion">
+        <div class="fund-icon">&#10022;</div>
+        <div class="fund-info">
+          <div class="fund-name">Drei Sternscherben</div>
+          <div class="fund-tags"><span class="ftag ftag-besitzer">Davian</span><span class="ftag ftag-zustand">Unbekannt</span></div>
+          <div class="fund-desc">Drei kleine, violett schimmernde Kristallstücke aus dem Haus der Dursts. Sie fühlen sich warm an.</div>
+        </div>
+      </div>
+      <div class="fund-item searchable" data-search="flüsterglas ein violetter splitter. wer ihn ans ohr hält, meint ein leises flüstern zu hören." data-besitzer="nyktarion" data-zustand="unbekannt" data-herkunft="" data-quelle="" data-kategorie="sonstiges" data-reich="atherion">
+        <div class="fund-icon">&#10022;</div>
+        <div class="fund-info">
+          <div class="fund-name">Flüsterglas</div>
+          <div class="fund-tags"><span class="ftag ftag-besitzer">Nyktarion</span><span class="ftag ftag-zustand">Unbekannt</span></div>
+          <div class="fund-desc">Ein violetter Splitter. Wer ihn ans Ohr hält, meint ein leises Flüstern zu hören.</div>
+        </div>
+      </div>
+      <div class="fund-item searchable" data-search="schlüssel «r» kleiner, sechskantiger schlüssel mit eingraviertem «r». hing an einem lederband um den hals einer ratte im wald bei holzhein." data-besitzer="drazhar" data-zustand="untersucht" data-herkunft="" data-quelle="" data-kategorie="schluessel" data-reich="atherion">
+        <div class="fund-icon">&#10022;</div>
+        <div class="fund-info">
+          <div class="fund-name">Schlüssel «R»</div>
+          <div class="fund-tags"><span class="ftag ftag-besitzer">Drazhar</span><span class="ftag ftag-zustand">Untersucht</span></div>
+          <div class="fund-desc">Kleiner, sechskantiger Schlüssel mit eingraviertem «R». Hing an einem Lederband um den Hals einer Ratte im Wald bei Holzhein.</div>
+        </div>
+      </div>
+      <div class="fund-item searchable" data-search="hagedorns handelsbuch das handelsbuch von joren hagedorn. zwischen den zahlen steht eine verschlüsselte nachricht." data-besitzer="davian" data-zustand="untersucht" data-herkunft="" data-quelle="" data-kategorie="dokument" data-reich="atherion">
+        <div class="fund-icon">&#10022;</div>
+        <div class="fund-info">
+          <div class="fund-name">Hagedorns Handelsbuch</div>
+          <div class="fund-tags"><span class="ftag ftag-besitzer">Davian</span><span class="ftag ftag-zustand">Untersucht</span></div>
+          <div class="fund-desc">Das Handelsbuch von Joren Hagedorn. Zwischen den Zahlen steht eine verschlüsselte Nachricht.</div>
+        </div>
+      </div>
+      <div class="fund-item searchable" data-search="«über verunreinigungen des kosmischen äthers» verstaubtes gelehrtenbuch aus der tempelbibliothek von holzhein. spricht von brandmalen als «echoanker» und nennt das stichwort «sternennarben»." data-besitzer="skall" data-zustand="untersucht" data-herkunft="" data-quelle="" data-kategorie="dokument" data-reich="atherion">
+        <div class="fund-icon">&#10022;</div>
+        <div class="fund-info">
+          <div class="fund-name">«Über Verunreinigungen des kosmischen Äthers»</div>
+          <div class="fund-tags"><span class="ftag ftag-besitzer">Skall</span><span class="ftag ftag-zustand">Untersucht</span></div>
+          <div class="fund-desc">Verstaubtes Gelehrtenbuch aus der Tempelbibliothek von Holzhein. Spricht von Brandmalen als «Echoanker» und nennt das Stichwort «Sternennarben».</div>
+        </div>
+      </div>
+      <div class="fund-item searchable" data-search="haus am südweg ein haus am südweg in holzhein, gekauft von der gruppe." data-besitzer="gruppe" data-zustand="intakt" data-herkunft="" data-quelle="" data-kategorie="sonstiges" data-reich="atherion">
+        <div class="fund-icon">&#10022;</div>
+        <div class="fund-info">
+          <div class="fund-name">Haus am Südweg</div>
+          <div class="fund-tags"><span class="ftag ftag-besitzer">Gruppe</span><span class="ftag ftag-zustand">Intakt</span></div>
+          <div class="fund-desc">Ein Haus am Südweg in Holzhein, gekauft von der Gruppe.</div>
+        </div>
+      </div>
+      <div class="fund-item searchable" data-search="wachschild von kerbholz davians schild." data-besitzer="davian" data-zustand="intakt" data-herkunft="" data-quelle="" data-kategorie="sonstiges" data-reich="atherion">
+        <div class="fund-icon">&#10022;</div>
+        <div class="fund-info">
+          <div class="fund-name">Wachschild von Kerbholz</div>
+          <div class="fund-tags"><span class="ftag ftag-besitzer">Davian</span><span class="ftag ftag-zustand">Intakt</span></div>
+          <div class="fund-desc">Davians Schild.</div>
+        </div>
+      </div>
+      <div class="fund-item searchable" data-search="umhang des schutzes aus der truhe im quartier der kultführer. davian nahm ihn an sich." data-besitzer="davian" data-zustand="untersucht" data-herkunft="" data-quelle="" data-kategorie="magisch" data-reich="atherion">
+        <div class="fund-icon">&#10022;</div>
+        <div class="fund-info">
+          <div class="fund-name">Umhang des Schutzes</div>
+          <div class="fund-tags"><span class="ftag ftag-besitzer">Davian</span><span class="ftag ftag-zustand">Untersucht</span></div>
+          <div class="fund-desc">Aus der Truhe im Quartier der Kultführer. Davian nahm ihn an sich.</div>
+        </div>
+      </div>
+      <div class="fund-item searchable" data-search="testament der familie durst letzter wille der familie. inhalt noch nicht im detail studiert." data-besitzer="skall" data-zustand="unbekannt" data-herkunft="" data-quelle="" data-kategorie="dokument" data-reich="atherion">
+        <div class="fund-icon">&#10022;</div>
+        <div class="fund-info">
+          <div class="fund-name">Testament der Familie Durst</div>
+          <div class="fund-tags"><span class="ftag ftag-besitzer">Skall</span><span class="ftag ftag-zustand">Unbekannt</span></div>
+          <div class="fund-desc">Letzter Wille der Familie. Inhalt noch nicht im Detail studiert.</div>
+        </div>
+      </div>
+      <div class="fund-item searchable" data-search="zwei tempelschriftrollen zwei verbliebene schriftrollen mit alten tempelsegnungen. möglicherweise nützlich gegen untote oder als religiöse referenz." data-besitzer="skall" data-zustand="unbekannt" data-herkunft="" data-quelle="" data-kategorie="magisch" data-reich="atherion">
+        <div class="fund-icon">&#10022;</div>
+        <div class="fund-info">
+          <div class="fund-name">Zwei Tempelschriftrollen</div>
+          <div class="fund-tags"><span class="ftag ftag-besitzer">Skall</span><span class="ftag ftag-zustand">Unbekannt</span></div>
+          <div class="fund-desc">Zwei verbliebene Schriftrollen mit alten Tempelsegnungen. Möglicherweise nützlich gegen Untote oder als religiöse Referenz.</div>
+        </div>
+      </div>
+      <div class="fund-filter-label" style="margin-top:1.4rem;">Gewöhnliche Ausrüstung (vollständig in D&amp;D Beyond)</div>
+      <div class="fund-item searchable" data-search="heiltränke (3) vier heiltränke aus der truhe im quartier der kultführer. davian verkaufte einen für 1 gm an menrom." data-besitzer="davian" data-zustand="untersucht" data-herkunft="" data-quelle="" data-kategorie="sonstiges" data-reich="atherion">
+        <div class="fund-icon">&#10022;</div>
+        <div class="fund-info">
+          <div class="fund-name">Heiltränke (3)</div>
+          <div class="fund-tags"><span class="ftag ftag-besitzer">Davian</span><span class="ftag ftag-zustand">Untersucht</span></div>
+          <div class="fund-desc">Vier Heiltränke aus der Truhe im Quartier der Kultführer. Davian verkaufte einen für 1 GM an Menrom.</div>
+        </div>
+      </div>
+      <div class="fund-item searchable" data-search="heiltrank von davian für 1 gm gekauft." data-besitzer="menrom" data-zustand="untersucht" data-herkunft="" data-quelle="" data-kategorie="sonstiges" data-reich="atherion">
+        <div class="fund-icon">&#10022;</div>
+        <div class="fund-info">
+          <div class="fund-name">Heiltrank</div>
+          <div class="fund-tags"><span class="ftag ftag-besitzer">Menrom</span><span class="ftag ftag-zustand">Untersucht</span></div>
+          <div class="fund-desc">Von Davian für 1 GM gekauft.</div>
+        </div>
+      </div>
+      <div class="fund-item searchable" data-search="kettenhemd aus der truhe im quartier der kultführer. davian nahm es an sich." data-besitzer="davian" data-zustand="untersucht" data-herkunft="" data-quelle="" data-kategorie="sonstiges" data-reich="atherion">
+        <div class="fund-icon">&#10022;</div>
+        <div class="fund-info">
+          <div class="fund-name">Kettenhemd</div>
+          <div class="fund-tags"><span class="ftag ftag-besitzer">Davian</span><span class="ftag ftag-zustand">Untersucht</span></div>
+          <div class="fund-desc">Aus der Truhe im Quartier der Kultführer. Davian nahm es an sich.</div>
+        </div>
+      </div>
+      <div class="fund-item searchable" data-search="alchemistenfeuer aus der truhe im quartier der kultführer. davian nahm es an sich." data-besitzer="davian" data-zustand="untersucht" data-herkunft="" data-quelle="" data-kategorie="sonstiges" data-reich="atherion">
+        <div class="fund-icon">&#10022;</div>
+        <div class="fund-info">
+          <div class="fund-name">Alchemistenfeuer</div>
+          <div class="fund-tags"><span class="ftag ftag-besitzer">Davian</span><span class="ftag ftag-zustand">Untersucht</span></div>
+          <div class="fund-desc">Aus der Truhe im Quartier der Kultführer. Davian nahm es an sich.</div>
+        </div>
+      </div>
+      <div class="fund-item searchable" data-search="blendlaterne aus der truhe im quartier der kultführer. davian nahm sie an sich." data-besitzer="davian" data-zustand="untersucht" data-herkunft="" data-quelle="" data-kategorie="sonstiges" data-reich="atherion">
+        <div class="fund-icon">&#10022;</div>
+        <div class="fund-info">
+          <div class="fund-name">Blendlaterne</div>
+          <div class="fund-tags"><span class="ftag ftag-besitzer">Davian</span><span class="ftag ftag-zustand">Untersucht</span></div>
+          <div class="fund-desc">Aus der Truhe im Quartier der Kultführer. Davian nahm sie an sich.</div>
+        </div>
+      </div>
+      <div class="fund-item searchable" data-search="diebeswerkzeug aus der truhe. davian hat es nyktarion gegeben." data-besitzer="nyktarion" data-zustand="untersucht" data-herkunft="" data-quelle="" data-kategorie="sonstiges" data-reich="atherion">
+        <div class="fund-icon">&#10022;</div>
+        <div class="fund-info">
+          <div class="fund-name">Diebeswerkzeug</div>
+          <div class="fund-tags"><span class="ftag ftag-besitzer">Nyktarion</span><span class="ftag ftag-zustand">Untersucht</span></div>
+          <div class="fund-desc">Aus der Truhe. Davian hat es Nyktarion gegeben.</div>
+        </div>
+      </div>
+
+      <div class="fund-empty" id="fundEmpty" style="display:none;">
+        Keine Fundst&uuml;cke mit diesen Filterkriterien.
+      </div>
+
+    </div><!-- /fund-list -->
+  </div>
+</div>

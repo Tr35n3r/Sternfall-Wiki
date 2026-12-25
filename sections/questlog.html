@@ -1,0 +1,187 @@
+<div class="section-inner">
+  <div class="sec-heading">
+    <div class="orn">&#10022; &#10023; &#10022;</div>
+    <h2>Questlog</h2>
+    <p>Offene Auftr&auml;ge, Versprechen und ungel&ouml;ste R&auml;tsel</p>
+  </div>
+
+  <div style="max-width:820px;margin:0 auto;">
+
+    <!-- ═══ FILTER-LEISTE ═══ -->
+    <div class="quest-filters">
+
+      <div class="quest-filter-group">
+        <div class="quest-filter-label">Status</div>
+        <div class="quest-filter-row">
+          <button class="qfilt active" data-filter="status" data-value="all">Alle</button>
+          <button class="qfilt" data-filter="status" data-value="offen">Offen</button>
+          <button class="qfilt" data-filter="status" data-value="abgeschlossen">Abgeschlossen</button>
+          <button class="qfilt" data-filter="status" data-value="achtung">Achtung</button>
+          <button class="qfilt" data-filter="status" data-value="raetsel">R&auml;tsel</button>
+        </div>
+      </div>
+
+      <div class="quest-filter-group">
+        <div class="quest-filter-label">Reich</div>
+        <div class="quest-filter-row">
+          <button class="qfilt active" data-filter="reich" data-value="all">Alle</button>
+          <button class="qfilt" data-filter="reich" data-value="atherion">&#9876; Atherion</button>
+          <button class="qfilt" data-filter="reich" data-value="arkanis">&#10022; Arkanis</button>
+          <button class="qfilt" data-filter="reich" data-value="salzklinge">&#9875; Salzklinge</button>
+          <button class="qfilt" data-filter="reich" data-value="auregant">&#9935; Auregant</button>
+          <button class="qfilt" data-filter="reich" data-value="alle">Reichs&uuml;bergreifend</button>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:1rem;margin-top:.5rem;">
+        <button class="quest-reset-btn" onclick="questReset()">&#8635; Filter zur&uuml;cksetzen</button>
+        <div class="quest-count">Zeige <span id="questCount">0</span> Eintr&auml;ge</div>
+      </div>
+    </div>
+
+    <!-- ═══ QUEST LISTE ═══ -->
+    <div class="quest-item-list" id="questList">
+      <!-- Erzeugt von DM Command Center/tools/wiki_export.py aus data/wiki.js (quests). Nicht von Hand bearbeiten. -->
+      <div class="quest-item searchable" data-search="die bisse kampf auf dem waldpfad menrom und drazhar wurden von den ratten gebissen. drazhar heilte das gift, doch etwas in der wunde blieb. beide spüren, dass es mit einem biss nicht getan ist." data-status="achtung" data-reich="atherion" data-typ="achtung">
+        <div class="quest-header">
+          <span class="quest-icon">&#9888;</span>
+          <div>
+            <div class="quest-title">Die Bisse<span class="badge badge-bald" style="position:static;margin-left:.4rem">Neu</span></div>
+            <div class="quest-giver">Kampf auf dem Waldpfad</div>
+          </div>
+          <span class="qstatus qstatus-achtung">Achtung</span>
+          <span class="qreich qreich-atherion">Atherion</span>
+        </div>
+        <div class="quest-body">
+          <p>Menrom und Drazhar wurden von den Ratten gebissen. Drazhar heilte das Gift, doch etwas in der Wunde blieb. Beide spüren, dass es mit einem Biss nicht getan ist.</p>
+          
+        </div>
+      </div>
+      <div class="quest-item searchable" data-search="der brief an niamh mondschatten gefunden im haus der dursts ein versiegelter brief, adressiert an eine frau in arkanis. menrom hat ihn geöffnet und vorgelesen. was bedeuten die worte über zwillinge und einen «hunger, der wartet»? seit session 3 nennt auch hagedorns versteckte nachricht ihren namen." data-status="offen" data-reich="alle" data-typ="nebenquest">
+        <div class="quest-header">
+          <span class="quest-icon">&#9826;</span>
+          <div>
+            <div class="quest-title">Der Brief an Niamh Mondschatten<span class="badge badge-bald" style="position:static;margin-left:.4rem">Neu</span></div>
+            <div class="quest-giver">Gefunden im Haus der Dursts</div>
+          </div>
+          <span class="qstatus qstatus-offen">Offen</span>
+          <span class="qreich qreich-alle">Reichsübergreifend</span>
+        </div>
+        <div class="quest-body">
+          <p>Ein versiegelter Brief, adressiert an eine Frau in Arkanis. Menrom hat ihn geöffnet und vorgelesen. Was bedeuten die Worte über Zwillinge und einen «Hunger, der wartet»? Seit Session 3 nennt auch Hagedorns versteckte Nachricht ihren Namen.</p>
+          <div class="quest-details"><div class="quest-detail"><strong>Hagedorns Nachricht:</strong> «Suche Niamh Mondschatten in Arkanis. Der Hagedorn blüht noch.»</div></div>
+        </div>
+      </div>
+      <div class="quest-item searchable" data-search="das verstummte köhlerlager auftrag von marta brandt die köhler liefern seit einer woche keine kohle mehr. das lager war verlassen, ohne kampfspuren. unter dem reisig lag eine zerbrochene kiste («haus zum g …»), im schlafsack des jüngsten köhlersohns ein zettel von «r.». die spuren führten nach norden zur alten sägemühle." data-status="offen" data-reich="atherion" data-typ="nebenquest">
+        <div class="quest-header">
+          <span class="quest-icon">&#9826;</span>
+          <div>
+            <div class="quest-title">Das verstummte Köhlerlager<span class="badge badge-bald" style="position:static;margin-left:.4rem">Neu</span></div>
+            <div class="quest-giver">Auftrag von Marta Brandt</div>
+          </div>
+          <span class="qstatus qstatus-offen">Offen</span>
+          <span class="qreich qreich-atherion">Atherion</span>
+        </div>
+        <div class="quest-body">
+          <p>Die Köhler liefern seit einer Woche keine Kohle mehr. Das Lager war verlassen, ohne Kampfspuren. Unter dem Reisig lag eine zerbrochene Kiste («Haus zum G …»), im Schlafsack des jüngsten Köhlersohns ein Zettel von «R.». Die Spuren führten nach Norden zur alten Sägemühle.</p>
+          <div class="quest-details"><div class="quest-detail"><strong>Belohnung:</strong> 15 GM bei Rückkehr mit einer Erklärung</div><div class="quest-detail"><strong>Zettel:</strong> «Doppelter Satz wenn ihr das Maul haltet. Kommt zur alten Sägemühle wenn es vorbei ist. — R.»</div></div>
+        </div>
+      </div>
+      <div class="quest-item searchable" data-search="milas mutter davians vorsatz milas mutter liegt seit wochen im fieber. davian hat sich vorgenommen, ihr zu helfen." data-status="offen" data-reich="atherion" data-typ="versprechen">
+        <div class="quest-header">
+          <span class="quest-icon">&#9826;</span>
+          <div>
+            <div class="quest-title">Milas Mutter<span class="badge badge-bald" style="position:static;margin-left:.4rem">Neu</span></div>
+            <div class="quest-giver">Davians Vorsatz</div>
+          </div>
+          <span class="qstatus qstatus-offen">Offen</span>
+          <span class="qreich qreich-atherion">Atherion</span>
+        </div>
+        <div class="quest-body">
+          <p>Milas Mutter liegt seit Wochen im Fieber. Davian hat sich vorgenommen, ihr zu helfen.</p>
+          
+        </div>
+      </div>
+      <div class="quest-item searchable" data-search="der pakt mit tomas schwarzdorn versprechen an tomas schwarzdorn tomas schwarzdorn, ein zum ghul gewordener magier im kerker unter dem haus, überliess der gruppe die gehängte kette. der preis: valerian, der hochprälat, soll sterben. davian trägt die kette und ihren fluch." data-status="offen" data-reich="atherion" data-typ="versprechen">
+        <div class="quest-header">
+          <span class="quest-icon">&#9826;</span>
+          <div>
+            <div class="quest-title">Der Pakt mit Tomas Schwarzdorn</div>
+            <div class="quest-giver">Versprechen an Tomas Schwarzdorn</div>
+          </div>
+          <span class="qstatus qstatus-offen">Offen</span>
+          <span class="qreich qreich-atherion">Atherion</span>
+        </div>
+        <div class="quest-body">
+          <p>Tomas Schwarzdorn, ein zum Ghul gewordener Magier im Kerker unter dem Haus, überliess der Gruppe die Gehängte Kette. Der Preis: Valerian, der Hochprälat, soll sterben. Davian trägt die Kette und ihren Fluch.</p>
+          <div class="quest-details"><div class="quest-detail"><strong>Träger:</strong> Davian</div><div class="quest-detail"><strong>Fluch:</strong> Nachteil auf Rettungswürfe gegen den Tod</div></div>
+        </div>
+      </div>
+      <div class="quest-item searchable" data-search="der schlüssel mit dem «r» gefunden bei der riesenratte ein sechskantiger schlüssel mit eingebranntem «r», an einem lederband um den hals einer riesenratte. drazhar trägt ihn. welches schloss öffnet er, und wer ist «r.»?" data-status="raetsel" data-reich="atherion" data-typ="raetsel">
+        <div class="quest-header">
+          <span class="quest-icon">&#10067;</span>
+          <div>
+            <div class="quest-title">Der Schlüssel mit dem «R»<span class="badge badge-bald" style="position:static;margin-left:.4rem">Neu</span></div>
+            <div class="quest-giver">Gefunden bei der Riesenratte</div>
+          </div>
+          <span class="qstatus qstatus-raetsel">Rätsel</span>
+          <span class="qreich qreich-atherion">Atherion</span>
+        </div>
+        <div class="quest-body">
+          <p>Ein sechskantiger Schlüssel mit eingebranntem «R», an einem Lederband um den Hals einer Riesenratte. Drazhar trägt ihn. Welches Schloss öffnet er, und wer ist «R.»?</p>
+          
+        </div>
+      </div>
+      <div class="quest-item searchable" data-search="«zwei throne fallen, kinder öffnen das grab» aus galens zauberbuch diese zeile gehört zu galens zauberbuch, das davian trägt. was sind die zwei throne? und welche kinder öffnen welches grab?" data-status="raetsel" data-reich="alle" data-typ="raetsel">
+        <div class="quest-header">
+          <span class="quest-icon">&#10067;</span>
+          <div>
+            <div class="quest-title">«Zwei Throne fallen, Kinder öffnen das Grab»</div>
+            <div class="quest-giver">Aus Galens Zauberbuch</div>
+          </div>
+          <span class="qstatus qstatus-raetsel">Rätsel</span>
+          <span class="qreich qreich-alle">Reichsübergreifend</span>
+        </div>
+        <div class="quest-body">
+          <p>Diese Zeile gehört zu Galens Zauberbuch, das Davian trägt. Was sind die zwei Throne? Und welche Kinder öffnen welches Grab?</p>
+          
+        </div>
+      </div>
+      <div class="quest-item searchable" data-search="mila finden auftrag von elira von reinheim mila lag lebend auf dem altar im gewölbe unter dem haus der dursts. die gruppe brachte sie zurück. elira fragte genau nach und zahlte sechzig statt fünfzig goldmünzen pro kopf." data-status="abgeschlossen" data-reich="atherion" data-typ="hauptquest">
+        <div class="quest-header">
+          <span class="quest-icon">&#9733;</span>
+          <div>
+            <div class="quest-title">Mila finden<span class="badge badge-bald" style="position:static;margin-left:.4rem">Neu</span></div>
+            <div class="quest-giver">Auftrag von Elira von Reinheim</div>
+          </div>
+          <span class="qstatus qstatus-abgeschlossen">Abgeschlossen</span>
+          <span class="qreich qreich-atherion">Atherion</span>
+        </div>
+        <div class="quest-body">
+          <p>Mila lag lebend auf dem Altar im Gewölbe unter dem Haus der Dursts. Die Gruppe brachte sie zurück. Elira fragte genau nach und zahlte sechzig statt fünfzig Goldmünzen pro Kopf.</p>
+          <div class="quest-details"><div class="quest-detail"><strong>Belohnung:</strong> 60 GM pro Person (erhalten)</div></div>
+        </div>
+      </div>
+      <div class="quest-item searchable" data-search="die knochen bestatten versprechen an elara &amp; tomasz die knochen von elara und tomasz ruhen wieder in ihren gräbern im gewölbe unter dem haus. das versprechen ist eingelöst." data-status="abgeschlossen" data-reich="atherion" data-typ="versprechen">
+        <div class="quest-header">
+          <span class="quest-icon">&#9826;</span>
+          <div>
+            <div class="quest-title">Die Knochen bestatten</div>
+            <div class="quest-giver">Versprechen an Elara &amp; Tomasz</div>
+          </div>
+          <span class="qstatus qstatus-abgeschlossen">Abgeschlossen</span>
+          <span class="qreich qreich-atherion">Atherion</span>
+        </div>
+        <div class="quest-body">
+          <p>Die Knochen von Elara und Tomasz ruhen wieder in ihren Gräbern im Gewölbe unter dem Haus. Das Versprechen ist eingelöst.</p>
+          
+        </div>
+      </div>
+
+      <div class="quest-empty" id="questEmpty" style="display:none;">
+        Keine Eintr&auml;ge mit diesen Filterkriterien.
+      </div>
+
+    </div><!-- /quest-item-list -->
+  </div>
+</div>

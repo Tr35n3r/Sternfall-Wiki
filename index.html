@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <!--
+  ═══════════════════════════════════════════════════════════════════════════
+  STERNENFALL WIKI — index.html (Developer-Version)
+  ═══════════════════════════════════════════════════════════════════════════
+
+  DATEISTRUKTUR:
+    index.html              ← Diese Datei (Shell: JS + Grundstruktur)
+    stil.css                ← Aussehen (Stil «Heldenepos»)
+    sections/               ← Section-Inhalte (per fetch() geladen)
+      chronik.html
+      personen.html         ← Realm-Filter + neue NPCs
+      orte.html
+      fraktionen.html
+      verfolgung.html       ← VF-Tracker
+      haendler.html         ← Realm-Filter
+      lore.html
+      karte.html            ← 58 Marker mit data-popup
+      questlog.html
+      funde.html
+      glossar.html
+      netzwerk.html
+      notizen.html
+    portraits/              ← NPC-Portraits (360x449px JPEG)
+    karte/                  ← Weltkarte (atherion.jpg)
+    images/                 ← Ortsbilder, Stadtbilder etc.
+    sessions/               ← Session-Zusammenfassungen
+    README.md
+
+
+  ═══════════════════════════════════════════════════════════════════════════
+  -->
+
+  <!-- ── META DATEN ── -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Fluch des Sternenfalls &#8212; Kompendium</title>
+  <link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;600;700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9IndiZyIgY3g9IjUwJSIgY3k9IjQwJSIgcj0iNjAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzE0MTAxZSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwODA2MDgiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Indnb2xkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2YwYzk0YSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNjOWE4NGMiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDwhLS0gSGludGVyZ3J1bmQgLS0+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTIiIGZpbGw9InVybCgjd2JnKSIvPgogIDwhLS0gQnVjaC1Lw7ZycGVyIC0tPgogIDxyZWN0IHg9IjEwIiB5PSIxNCIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjM2IiByeD0iMyIgCiAgICAgICAgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNWEyZDgyIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cmVjdCB4PSIxMCIgeT0iMTQiIHdpZHRoPSI0NCIgaGVpZ2h0PSIzNiIgcng9IjMiIAogICAgICAgIGZpbGw9IiMxYTBhMjgiIG9wYWNpdHk9IjAuOCIvPgogIDwhLS0gQnVjaHLDvGNrZW4gLS0+CiAgPGxpbmUgeDE9IjMyIiB5MT0iMTQiIHgyPSIzMiIgeTI9IjUwIiBzdHJva2U9IiM1YTJkODIiIHN0cm9rZS13aWR0aD0iMiIvPgogIDwhLS0gU3Rlcm4gb2JlbiBNaXR0ZSAtLT4KICA8cGF0aCBkPSJNMzIgMjAgTDMzLjUgMjQuNSBMMzggMjQuNSBMMzQuNSAyNyBMMzYgMzEuNSBMMzIgMjkgTDI4IDMxLjUgTDI5LjUgMjcgTDI2IDI0LjUgTDMwLjUgMjQuNSBaIgogICAgICAgIGZpbGw9InVybCgjd2dvbGQpIi8+CiAgPCEtLSBMaW5pZW4gKFRleHQtU2ltdWxhdGlvbikgbGlua3MgLS0+CiAgPGxpbmUgeDE9IjEzIiB5MT0iMzUiIHgyPSIyOSIgeTI9IjM1IiBzdHJva2U9IiM1YTJkODIiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8bGluZSB4MT0iMTMiIHkxPSIzOSIgeDI9IjI3IiB5Mj0iMzkiIHN0cm9rZT0iIzVhMmQ4MiIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC42Ii8+CiAgPGxpbmUgeDE9IjEzIiB5MT0iNDMiIHgyPSIyOSIgeTI9IjQzIiBzdHJva2U9IiM1YTJkODIiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9IjAuNCIvPgogIDwhLS0gTGluaWVuIHJlY2h0cyAtLT4KICA8bGluZSB4MT0iMzUiIHkxPSIzNSIgeDI9IjUxIiB5Mj0iMzUiIHN0cm9rZT0iIzVhMmQ4MiIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxsaW5lIHgxPSIzNSIgeTE9IjM5IiB4Mj0iNDkiIHkyPSIzOSIgc3Ryb2tlPSIjNWEyZDgyIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIwLjYiLz4KICA8bGluZSB4MT0iMzUiIHkxPSI0MyIgeDI9IjUxIiB5Mj0iNDMiIHN0cm9rZT0iIzVhMmQ4MiIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC40Ii8+CiAgPCEtLSBHb2xkZW5lciBSYW5kLUFremVudCAtLT4KICA8cmVjdCB4PSIxMCIgeT0iMTQiIHdpZHRoPSI0NCIgaGVpZ2h0PSIzNiIgcng9IjMiIAogICAgICAgIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCN3Z29sZCkiIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iMC40Ii8+Cjwvc3ZnPg==">
+  <!-- ── STYLESHEET ── -->
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+
+<nav class="main-nav" aria-label="Rubriken">
+  <button class="marke" onclick="load('chronik')">Fluch des Sternenfalls</button>
+  <div class="nav-inner">
+    <button class="nav-btn active" data-s="chronik"><span class="nav-label">Chronik</span></button>
+    <button class="nav-btn" data-s="questlog"><span class="nav-label">Quests</span></button>
+    <button class="nav-btn" data-s="personen"><span class="nav-label">Personen</span></button>
+    <button class="nav-btn" data-s="welt"><span class="nav-label">Welt</span></button>
+    <button class="nav-btn" data-s="funde"><span class="nav-label">Funde</span></button>
+    <button class="nav-btn" data-s="immobilien"><span class="nav-label">Immobilien</span></button>
+    <button class="nav-btn" data-s="wissen"><span class="nav-label">Wissen</span></button>
+    <button class="nav-btn" data-s="notizen"><span class="nav-label">Notizen</span></button>
+  </div>
+  <div class="search-wrap">
+  <span class="search-icon">&#8981;</span>
+  <input type="text" id="srch" aria-label="Im ganzen Wiki suchen" placeholder="Suchen ( / )" autocomplete="off" spellcheck="false">
+</div>
+</nav>
+
+<main id="app">
+  <div class="app-loading">&#10022; &nbsp; Laden &nbsp; &#10022;</div>
+</main>
+
+<footer class="site-footer">
+  FLUCH DES STERNENFALLS &nbsp;·&nbsp; KAMPAGNEN-KOMPENDIUM &nbsp;·&nbsp; VERSION 2.0 &nbsp;·&nbsp; STUFE 3
+</footer>
+
+<script src="daten.js"></script>
+<script>
+/* ===========================================================================
+   STERNENFALL WIKI — JAVASCRIPT
+   Developer-Version | Strukturiert und kommentiert
+
+   WICHTIG: Skript-Tags in sections/*.html werden NICHT ausgefuehrt!
+   Alle Initialisierungsfunktionen müssen HIER definiert werden.
+   inject() ruft die passende init*()-Funktion nach dem Laden auf.
+
+   AUFBAU:
+   B  GLOBALE VARIABLEN   — Cache, Routing-State, BASE-URL
+   C  HILFSFUNKTIONEN     — Realm, Suche
+   D  SECTION LOADER      — fetch(), inject(), prefetch()
+   E  SUCHFUNKTION        — Input-Handler, Keyboard-Shortcuts
+   F  KARTENLOGIK         — Zoom, Drag, Popup-System
+   H  QUESTFILTER         — Questlog Filter-Logik
+   I  FUND FILTER   — Multi-Filter + Komma-Besitzer
+   J  NOTIZEN             — Tab-System, Auto-Save, Export
+   L  INITIALISIERUNG     — Nav-Buttons, Start-Section, Prefetch
+=========================================================================== */
+
+
+/* ============================================================
+   STERNENFALL WIKI v4 — Main Script
+   Alle Sections werden per fetch() geladen.
+   Encoding: UTF-8 throughout.
+   ============================================================ */
+
+/* -- BASE URL (funktioniert in Unterverzeichnissen) -- */
+/* -------------------------------------------------------------
+   B  GLOBALE VARIABLEN
+   - BASE: Basis-URL für fetch()-Aufrufe (funktioniert in Unterverzeichnissen)
+   - cache: Gecachte Section-HTML Strings (nach erstem Laden)
+   - current: Aktuell angezeigte Section-ID
+-------------------------------------------------------------- */
+var BASE = (function(){
+  var p = window.location.pathname;
+  return p.substring(0, p.lastIndexOf('/') + 1);
+})();
+
+/* -- CACHE & STATE -- */
+var cache = {};
+var current = 'chronik';
+
+/* -- SECTION LADEN -- */
+/* -------------------------------------------------------------
+   D  SECTION LOADER
+   Kernfunktion des Wiki. Lädt Section-HTML per fetch() und injiziert es.
+   - load(id): Lädt sections/{id}.html → inject(id, html)
+   - inject(id, html): Injiziert HTML in #app, ruft init*() auf
+   - prefetch(): Lädt alle Sections im Hintergrund nach 1 Sekunde
+   WICHTIG: fetch() braucht einen HTTP-Server.
+-------------------------------------------------------------- */
+function load(id, suche) {
+  current = id;
+  document.body.dataset.s = id;
+  window.scrollTo({top: 0, behavior: 'instant'});
+  // Nav: active class setzen
+  document.querySelectorAll('.nav-btn').forEach(function(b){
+    b.classList.toggle('active', b.dataset.s === id);
+  });
+  var an = document.querySelector('.nav-btn.active'), leiste = an && an.parentNode;
+  if (leiste) leiste.scrollLeft = an.offsetLeft - leiste.offsetLeft - 40; // auf dem Handy sichtbar halten
+  // Suche leeren (ausser beim Sprung aus der globalen Suche)
+  document.getElementById('srch').value = suche || '';
+  if (!suche) globalSearch('');
+
+  if (cache[id]) { inject(id, cache[id]); return; }
+
+  document.getElementById('app').innerHTML =
+    '<div class="app-loading">&#10022; &nbsp; Lade &hellip; &nbsp; &#10022;</div>';
+
+  fetch(BASE + 'sections/' + id + '.html')
+    .then(function(r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status + ' — ' + BASE + 'sections/' + id + '.html');
+      return r.text();
+    })
+    .then(function(html) {
+      cache[id] = html;
+      if (current === id) inject(id, html);
+    })
+    .catch(function(err) {
+      document.getElementById('app').innerHTML =
+        '<div class="app-loading" style="color:#ff6a5a;">&#9888; Sektionsdatei nicht gefunden: sections/' + id + '.html</div>';
+    });
+}
+
+
+
+
+/* -- MAP POPUP (global, via onclick im HTML) -- */
+/* showMapPopup/closeMapPopup: Globale Funktionen — werden per onclick="showMapPopup(this)" aufgerufen */
+function showMapPopup(el){
+  // Overlay erstellen falls nötig
+  if(!document.getElementById('mapPopupOverlay')){
+    var ov=document.createElement('div');ov.className='map-popup-overlay';ov.id='mapPopupOverlay';
+    ov.onclick=function(){closeMapPopup();};
+    document.body.appendChild(ov);
+    var pd=document.createElement('div');pd.className='map-popup';pd.id='mapPopupDiv';
+    document.body.appendChild(pd);
+  }
+  var d=el.dataset;
+  var h='<button class="map-popup-close" onclick="closeMapPopup()">&times;</button>';
+  h+='<div class="map-popup-title">'+(d.popupTitle||'')+'</div>';
+  if(d.popupImg){
+    h+='<img src="'+d.popupImg+'" alt="" class="map-popup-img'+(d.popupBlur?' blurry':'')+'" onerror="this.remove()">';
+  }else{
+    h+='<div class="map-popup-img-placeholder">Noch nicht besucht</div>';
+  }
+  if(d.popupLinks){
+    h+='<div class="map-popup-links">';
+    d.popupLinks.split('|').forEach(function(lk){
+      var p=lk.split('::');if(p.length===2)h+='<a href="'+p[1]+'" target="_blank">'+p[0]+'</a>';
+    });
+    h+='</div>';
+  }
+  h+='<div class="map-popup-desc">'+(d.popupDesc||'')+'</div>';
+  document.getElementById('mapPopupDiv').innerHTML=h;
+  document.getElementById('mapPopupDiv').classList.add('show');
+  document.getElementById('mapPopupOverlay').classList.add('show');
+}
+function closeMapPopup(){
+  var p=document.getElementById('mapPopupDiv'),o=document.getElementById('mapPopupOverlay');
+  if(p)p.classList.remove('show');if(o)o.classList.remove('show');
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMapPopup();});
+
+
+/* -------------------------------------------------------------
+   H  QUESTFILTER
+   Filter für sections/questlog.html
+   - Filter-Gruppen: status (offen/abgeschlossen/achtung/raetsel) + reich
+   - questReset(): Setzt alle Filter zurück
+   HINWEIS: Muss hier definiert sein, nicht in questlog.html!
+-------------------------------------------------------------- */
+/* -- QUESTLOG -- */
+function initQuestlog(){
+  var activeQF = { status:'all', reich:'all' };
+  function apply(){
+    var items=document.querySelectorAll('#questList .quest-item');
+    var v=0;
+    items.forEach(function(it){
+      var show=(activeQF.status==='all'||it.dataset.status===activeQF.status)&&
+               (activeQF.reich==='all'||it.dataset.reich===activeQF.reich);
+      it.style.display=show?'':'none'; if(show)v++;
+    });
+    var c=document.getElementById('questCount'); if(c)c.textContent=v;
+    var e=document.getElementById('questEmpty'); if(e)e.style.display=v===0?'block':'none';
+  }
+  window.questReset=function(){
+    activeQF={status:'all',reich:'all'};
+    document.querySelectorAll('.qfilt').forEach(function(b){b.classList.toggle('active',b.dataset.value==='all');});
+    apply();
+  };
+  document.querySelectorAll('.qfilt').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var g=btn.dataset.filter; activeQF[g]=btn.dataset.value;
+      document.querySelectorAll('.qfilt[data-filter="'+g+'"]').forEach(function(b){b.classList.toggle('active',b.dataset.value===btn.dataset.value);});
+      apply();
+    });
+  });
+  apply();
+}
+
+/* -------------------------------------------------------------
+   I  FUND FILTER
+   Multi-Filter für sections/funde.html
+   - 6 Filter-Gruppen: besitzer, zustand, herkunft, kategorie, quelle, reich
+   - Komma-getrennte Besitzer: data-besitzer="skall,menrom" → split(',')
+   - fundReset(): Setzt alle Filter zurück
+   HINWEIS: Muss hier definiert sein, nicht in funde.html!
+-------------------------------------------------------------- */
+/* -- FUNDE -- */
+function initFunde(){
+  /* Filter-Gruppen: alle Gruppen aus den Buttons automatisch ermitteln */
+  var activeFF = { besitzer:'all', zustand:'all', herkunft:'all', kategorie:'all', quelle:'all', reich:'all' };
+
+  function apply(){
+    var items = document.querySelectorAll('#fundList .fund-item');
+    var v = 0;
+    items.forEach(function(it){
+      var show = true;
+      for(var key in activeFF){
+        if(activeFF[key] === 'all') continue;
+        var val = (it.dataset[key] || '').trim();
+        /* Komma-getrennte Werte unterstützen (z.B. data-besitzer="skall,menrom") */
+        var vals = val.split(',').map(function(s){ return s.trim(); });
+        if(vals.indexOf(activeFF[key]) < 0){ show = false; break; }
+      }
+      it.style.display = show ? '' : 'none';
+      if(show) v++;
+    });
+    var c = document.getElementById('fundCount'); if(c) c.textContent = v;
+    var e = document.getElementById('fundEmpty'); if(e) e.style.display = v===0 ? 'block' : 'none';
+  }
+
+  window.fundReset = function(){
+    for(var k in activeFF) activeFF[k] = 'all';
+    document.querySelectorAll('.filt').forEach(function(b){
+      b.classList.toggle('active', b.dataset.value === 'all');
+    });
+    apply();
+  };
+
+  document.querySelectorAll('.filt').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var g = btn.dataset.filter;
+      activeFF[g] = btn.dataset.value;
+      document.querySelectorAll('.filt[data-filter="'+g+'"]').forEach(function(b){
+        b.classList.toggle('active', b.dataset.value === btn.dataset.value);
+      });
+      apply();
+    });
+  });
+  apply();
+}
+
+/* -------------------------------------------------------------
+   J  NOTIZEN
+   Tab-System + Auto-Save für sections/notizen.html
+   - 4 Tabs: allgemein, quests, verdacht, ideen (in localStorage: sfk_notizen)
+   - Auto-Save alle 2 Sekunden
+   - notizExport(): Generiert .txt Download mit allen Tabs
+   - notizClear(): Löscht alles aus localStorage nach Bestätigung
+   HINWEIS: Muss hier definiert sein, nicht in notizen.html!
+-------------------------------------------------------------- */
+
+/* ===========================================================================
+   N  CHARAKTER-POPUPS
+   ===========================================================================
+   Klick auf .party-card mit data-char="NAME" öffnet Stats-Popup.
+   Stats sind direkt im JS definiert — kein fetch(), kein externes File.
+   Portraits werden aus portraits/ geladen (gleiche Dateien wie personen.html).
+=========================================================================== */
+
+/* CHAR_STATS kommt aus daten.js (erzeugt von wiki_export.py aus dem DM Command Center) */
+var CHAR_STATS = window.CHAR_STATS || {};
+
+/* Popup-Elemente erstellen (einmalig) */
+(function(){
+  var ov = document.createElement('div');
+  ov.className = 'char-popup-overlay';
+  ov.id = 'charPopupOverlay';
+  ov.innerHTML = '<div class="char-popup" id="charPopupBox"><button class="char-popup-close" onclick="closeCharPopup()">&times;</button><div id="charPopupContent"></div></div>';
+  ov.addEventListener('click', function(e){ if(e.target===ov) closeCharPopup(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeCharPopup(); });
+  document.body.appendChild(ov);
+})();
+
+function openCharPopup(charKey){
+  var c = (window.CHAR_STATS||{})[charKey];
+  if(!c) return;
+  var attrs = ['STR','DEX','CON','INT','WIS','CHA'];
+  var attrDE = {STR:'Stärke',DEX:'Geschick',CON:'Konstitution',INT:'Intelligenz',WIS:'Weisheit',CHA:'Charisma'};
+  var attrGrid = attrs.map(function(a){
+    return '<div class="char-attr"><div class="char-attr-score">'+(c.attrs[a]||'')+'</div><div class="char-attr-name">'+attrDE[a]+'</div></div>';
+  }).join('');
+  function li(arr){ return (arr||[]).map(function(f){ return '<li>'+f+'</li>'; }).join(''); }
+  function row(l,v){ return v===undefined||v===null||v==='' ? '' : '<div class="char-stat-row"><span class="char-stat-label">'+l+'</span><span class="char-stat-value">'+v+'</span></div>'; }
+  document.getElementById('charPopupContent').innerHTML =
+    '<div class="char-popup-header">'
+    + '<img src="'+c.portrait+'" alt="'+c.name+'" class="char-popup-portrait">'
+    + '<div><div class="char-popup-name">'+c.name+'</div><div class="char-popup-sub">'+c.sub+'</div></div>'
+    + '</div><div class="char-popup-body">'
+    + '<div class="char-section-title">Kampfwerte</div>'
+    + row('Trefferpunkte (max.)', c.hp+' TP') + row('Rüstungsklasse', c.ac+' RK')
+    + row('Initiative', (c.init>=0?'+':'')+c.init) + row('Bewegung', c.speed+' Fuss') + row('Passive Wahrnehmung', c.pp)
+    + (c.spell ? row('Zauber', c.spell) : '')
+    + '<div class="char-section-title">Attributsmodifikatoren</div>'
+    + '<div class="char-attr-grid">'+attrGrid+'</div>'
+    + (c.attacks&&c.attacks.length ? '<div class="char-section-title">Angriffe</div><ul class="char-features">'+li(c.attacks)+'</ul>' : '')
+    + '<div class="char-section-title">Besondere Fähigkeiten</div>'
+    + '<ul class="char-features">'+li(c.features)+'</ul>'
+    + '</div>';
+  document.getElementById('charPopupOverlay').classList.add('show');
+}
+
+function closeCharPopup(){
+  document.getElementById('charPopupOverlay').classList.remove('show');
+}
+
+/* -- NOTIZEN -- */
+function initNotizen(){
+  var tabs = document.querySelectorAll('#app .notiz-tab');
+  var area = document.getElementById('notizText');
+  if (!tabs.length || !area) return;
+  var currentTab = 'allgemein';
+  var KEY = 'sfk_notizen';
+  function loadAll(){ try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return {};} }
+  function saveAll(d){ try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){} }
+  function switchTab(tab){
+    var data=loadAll(); data[currentTab]=area.value; saveAll(data);
+    currentTab=tab; area.value=data[tab]||'';
+    tabs.forEach(function(t){t.classList.toggle('active',t.dataset.tab===tab);});
+  }
+  tabs.forEach(function(t){ t.addEventListener('click',function(){switchTab(this.dataset.tab);}); });
+  setInterval(function(){var data=loadAll();data[currentTab]=area.value;saveAll(data);},2000);
+  var data=loadAll(); area.value=data[currentTab]||'';
+  window.notizExport=function(){
+    var data=loadAll(); data[currentTab]=area.value;
+    var lines=['========================================','  FLUCH DES STERNENFALLS - NOTIZEN',
+      '  Exportiert: '+new Date().toLocaleString('de-CH'),'========================================',''];
+    var tn={allgemein:'ALLGEMEIN',quests:'QUESTS & AUFTRAEGE',verdacht:'VERDAECHTIGUNGEN',ideen:'IDEEN & THEORIEN'};
+    for(var k in tn){lines.push('--- '+tn[k]+' ---');lines.push(data[k]||'(leer)');lines.push('');}
+    var blob=new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download='sternenfall_notizen_'+new Date().toISOString().slice(0,10)+'.txt';a.click();
+    var st=document.getElementById('notizStatus');
+    if(st){st.textContent='\u2713 Gespeichert!';setTimeout(function(){st.textContent='';},2500);}
+  };
+  window.notizClear=function(){
+    if(confirm('Wirklich ALLE Notizen loeschen?')){
+      localStorage.removeItem(KEY);area.value='';
+      var st=document.getElementById('notizStatus');
+      if(st){st.textContent='Geloescht.';setTimeout(function(){st.textContent='';},2000);}
+    }
+  };
+}
+
+/* -- SECTION EINF&UUML;GEN -- */
+function inject(id, html) {
+  document.getElementById('app').innerHTML = html;
+  // Realm filter
+  document.querySelectorAll('#app .realm-filter').forEach(function(rf) {
+    rf.querySelectorAll('.rf').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        rf.querySelectorAll('.rf').forEach(function(b){ b.classList.remove('active'); });
+        btn.classList.add('active');
+        realmFilter(btn.dataset.r);
+      });
+    });
+  });
+  // Section-spezifische Inits
+  if (id === 'karte' || id === 'welt') { if (typeof initMap === 'function')  initMap();  }
+  if (id === 'notizen')      { if (typeof initNotizen    === 'function') initNotizen();    }
+  if (id === 'questlog')    { if (typeof initQuestlog   === 'function') initQuestlog();   }
+  if (id === 'funde') { if (typeof initFunde === 'function') initFunde(); }
+  // Suche re-anwenden falls aktiv
+  var q = document.getElementById('srch').value.trim();
+  if (q) applySearch(q);
+  if (id === 'wissen') document.querySelectorAll('#app .wissen-sprung a').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); var z = document.querySelector(a.getAttribute('href')); if (z) z.scrollIntoView({behavior:'smooth'}); });
+  });
+}
+
+/* -- REALM FILTER -- */
+function realmFilter(r) {
+  var any = false;
+  document.querySelectorAll('#app [data-realm]').forEach(function(c) {
+    var show = (r === 'all' || c.dataset.realm === r || (r === 'haendler' && c.dataset.haendler === '1'));
+    c.style.display = show ? '' : 'none';
+    if (show) any = true;
+  });
+  document.querySelectorAll('#app .realm-empty').forEach(function(e) {
+    e.style.display = any ? 'none' : 'block';
+  });
+}
+
+/* -- SUCHE -- */
+/* Filtert die offene Seite (.searchable) und zeigt darüber Treffer aus allen anderen Seiten (WR11, 18.12.2026). */
+var SECT_NAMEN = {chronik:'Chronik',questlog:'Quests',personen:'Personen',welt:'Welt',funde:'Funde',immobilien:'Immobilien',wissen:'Wissen'};
+function applySearch(q) {
+  q = (q||'').toLowerCase().trim();
+  document.querySelectorAll('#app .searchable').forEach(function(el) {
+    var t = ((el.dataset.search || '') + ' ' + el.textContent).toLowerCase();
+    el.style.display = (!q || t.includes(q)) ? '' : 'none';
+  });
+  globalSearch(q);
+}
+function globalSearch(q) {
+  document.body.classList.toggle('sucht', !!q); // blendet auf der Startseite die grossen Bilder aus
+  var box = document.getElementById('globalHits');
+  if (!box) {
+    box = document.createElement('div'); box.id = 'globalHits'; box.className = 'global-hits';
+    var app = document.getElementById('app'); app.parentNode.insertBefore(box, app);
+  }
+  if (q.length < 2) { box.innerHTML = ''; box.style.display = 'none'; return; }
+  var html = '', anzahl = 0;
+  Object.keys(SECT_NAMEN).forEach(function(id) {
+    if (id === current || !cache[id]) return;
+    var doc = new DOMParser().parseFromString(cache[id], 'text/html'), hits = [];
+    doc.querySelectorAll('.searchable').forEach(function(el) {
+      var t = ((el.dataset.search || '') + ' ' + el.textContent).toLowerCase();
+      if (!t.includes(q)) return;
+      var titel = el.querySelector('.npc-name,.quest-title,.ort-name,.faction-name,.glossar-term,.fund-name,h3,h4');
+      if (titel) { titel = titel.cloneNode(true); titel.querySelectorAll('.badge').forEach(function(x){ x.remove(); }); }
+      hits.push((titel ? titel.textContent : el.textContent).trim().replace(/\s+/g,' ').slice(0, 70));
+    });
+    if (!hits.length) return;
+    anzahl += hits.length;
+    html += '<button class="gh-sect" data-s="'+id+'"><strong>'+SECT_NAMEN[id]+'</strong> ('+hits.length+'): '
+         + hits.slice(0,4).join(' · ') + (hits.length>4?' …':'') + '</button>';
+  });
+  box.innerHTML = html ? '<div class="gh-head">Auch gefunden in anderen Rubriken:</div>' + html : '';
+  box.style.display = html ? 'block' : 'none';
+  box.querySelectorAll('.gh-sect').forEach(function(b){
+    b.addEventListener('click', function(){ var qq = document.getElementById('srch').value; load(b.dataset.s, qq); });
+  });
+}
+/* -- MAP ZOOM -- */
+/* -------------------------------------------------------------
+   F  KARTENLOGIK
+   Initialisiert die interaktive Weltkarte (sections/karte.html).
+   - Drag: setPointerCapture erst nach 5px Bewegung (verhindert Click-Blocking)
+   - Zoom: Mausrad oder mapZoom()/mapReset() Buttons
+   - Popup-System: Marker mit data-popup="true" onclick="showMapPopup(this)"
+     → showMapPopup(el): Zeigt grosses Info-Popup
+     → closeMapPopup(): Schliesst Popup (auch via Esc)
+   - Normale Marker (ohne data-popup): Tooltip toggle via .active Klasse
+-------------------------------------------------------------- */
+function initMap() {
+  var frame=document.getElementById('mapFrame');
+  var stage=document.getElementById('mapStage');
+  if(!frame||!stage) return;
+  var img=stage.querySelector('img');
+  var zoom=1,px=0,py=0;
+
+  function apply(){
+    stage.style.transform='translate('+px+'px,'+py+'px) scale('+zoom+')';
+    var lbl=document.getElementById('mapZlbl');if(lbl)lbl.textContent=Math.round(zoom*100)+'%';
+    stage.querySelectorAll('.map-marker').forEach(function(m){
+      m.style.transform='translate(-50%,-50%) scale('+(1/zoom)+')';
+    });
+  }
+  function clamp(){
+    var fw=frame.clientWidth,fh=frame.clientHeight;
+    px=Math.min(0,Math.max(fw-fw*zoom,px));
+    py=Math.min(0,Math.max(fh-(img.clientHeight||fh)*zoom,py));
+  }
+  window.mapZoom=function(f){zoom=Math.min(6,Math.max(1,zoom*f));clamp();apply();};
+  window.mapReset=function(){zoom=1;px=0;py=0;apply();};
+
+  frame.addEventListener('wheel',function(e){
+    e.preventDefault();
+    var r=frame.getBoundingClientRect(),cx=e.clientX-r.left,cy=e.clientY-r.top,oz=zoom;
+    zoom=Math.min(6,Math.max(1,zoom*(e.deltaY<0?1.15:0.87)));
+    px=cx-(cx-px)*(zoom/oz);py=cy-(cy-py)*(zoom/oz);clamp();apply();
+  },{passive:false});
+
+  /* -- DRAG — Capture erst NACH Bewegung, nie bei einfachem Klick -- */
+  var dragging=false, startX=0, startY=0, startPx=0, startPy=0, pid=null;
+
+  frame.addEventListener('pointerdown',function(e){
+    startX=e.clientX; startY=e.clientY; startPx=px; startPy=py;
+    pid=e.pointerId; dragging=false;
+    /* KEIN setPointerCapture hier! Erst bei Bewegung. */
+  });
+
+  frame.addEventListener('pointermove',function(e){
+    if(pid===null) return;
+    var dx=e.clientX-startX, dy=e.clientY-startY;
+    if(!dragging && (Math.abs(dx)>5||Math.abs(dy)>5)){
+      dragging=true;
+      frame.classList.add('grabbing');
+      try{frame.setPointerCapture(pid);}catch(ex){}
+    }
+    if(dragging){
+      px=startPx+dx; py=startPy+dy; clamp(); apply();
+    }
+  });
+
+  frame.addEventListener('pointerup',function(e){
+    if(dragging) frame.classList.remove('grabbing');
+    try{frame.releasePointerCapture(e.pointerId);}catch(ex){}
+    dragging=false; pid=null;
+  });
+
+  /* -- MARKER CLICKS — normales onclick, kein Pointer-Konflikt mehr -- */
+  /* Popup-Marker: onclick="showMapPopup(this)" im HTML */
+  /* Normale Marker: Tooltip toggle via click auf stage */
+  stage.addEventListener('click',function(e){
+    var mk=e.target.closest('.map-marker');
+    if(!mk) {
+      stage.querySelectorAll('.map-marker.active').forEach(function(o){o.classList.remove('active');});
+      return;
+    }
+    if(mk.hasAttribute('data-popup')) return; /* onclick im HTML uebernimmt */
+    var was=mk.classList.contains('active');
+    stage.querySelectorAll('.map-marker.active').forEach(function(o){o.classList.remove('active');});
+    if(!was) mk.classList.add('active');
+  });
+
+  if(img.complete) apply(); else img.addEventListener('load',apply);
+}
+
+/* -------------------------------------------------------------
+   L  INITIALISIERUNG
+   Wird beim ersten Laden ausgeführt.
+   - Nav-Buttons: Click-Handler hinzufügen
+   - load('chronik'): Erste Section laden
+   - prefetch(): Alle Sections im Hintergrund laden (1s Verzögerung)
+-------------------------------------------------------------- */
+/* -- PREFETCH -- */
+function prefetch() {
+  ['chronik','questlog','personen','welt','funde','immobilien','wissen','notizen'].forEach(function(id){
+    if (!cache[id]) {
+      fetch(BASE + 'sections/' + id + '.html')
+        .then(function(r){ return r.text(); })
+        .then(function(h){ cache[id]=h; })
+        .catch(function(){});
+    }
+  });
+}
+
+/* -- SUCHFELD: tippen filtert, «/» springt hinein, Esc leert -- */
+(function(){
+  var f = document.getElementById('srch');
+  f.addEventListener('input', function(){ applySearch(f.value); if (f.value) window.scrollTo(0, 0); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) { e.preventDefault(); f.focus(); }
+    if (e.key === 'Escape' && document.activeElement === f) { f.value = ''; applySearch(''); f.blur(); }
+  });
+})();
+
+/* -- NAV INIT -- */
+document.querySelectorAll('.nav-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){ load(this.dataset.s); });
+});
+
+/* -- START -- */
+load('chronik');
+setTimeout(prefetch, 300);
+
+</script>
+</body>
+</html>
